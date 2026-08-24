@@ -1,8 +1,10 @@
 # Doghouse Certified × Stellar
 
-Minimal, public Soroban proof for a Doghouse Certified credential trust rail on Stellar Testnet.
+Doghouse Certified is an evidence-led certification platform for venues that want to welcome dogs clearly, safely, and professionally.
 
-This repository is a **pre-award technical baseline**, not the proposed 30-day InstaAward delivery and not a production certification system. It demonstrates that one authenticated issuer can anchor one opaque synthetic credential commitment and that the stored record can be read publicly.
+This repository contains a minimal, public Soroban baseline for publishing a privacy-preserving Doghouse Certified credential record on Stellar Testnet.
+
+This repository is a **pre-award technical baseline**, not the proposed 30-day InstaAward delivery and not a production certification system. It demonstrates that one authenticated issuer can record one opaque synthetic credential commitment and that the stored record can be read publicly.
 
 ## Current status
 
@@ -11,8 +13,9 @@ This repository is a **pre-award technical baseline**, not the proposed 30-day I
 - Contract surface: `initialize`, `issue`, `get_status`
 - Data: synthetic only
 - Network: Stellar Testnet only
-- Testnet deployment: awaiting Michael Sampaga's approval
-- Public repository and evidence site: not yet published
+- Testnet deployment: intentionally pending award approval
+- Public GitHub repository: not yet published
+- Evidence site: local only; not yet published
 
 No contract ID, transaction hash, live URL, CI run, or production-readiness claim is made until independently verifiable evidence exists.
 

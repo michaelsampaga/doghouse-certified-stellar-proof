@@ -6,7 +6,9 @@ import { renderDeploymentEvidence, validateSiteSource } from "./check-site.mjs";
 const safeHtml = `
   <h1>Doghouse Certified</h1>
   <p>Public proof. Private evidence.</p>
-  <p>Doghouse Certified is the platform. Stellar is the trust rail.</p>
+  <p>Doghouse Certified is the platform: an evidence-led certification system for venues.</p>
+  <p>Stellar is the trust rail: a minimal public record.</p>
+  <p>Stellar InstaAward · Technical baseline</p>
   <p>Synthetic Testnet proof — not a certification</p>
   <p>The Doghouse Certified platform, assessment evidence, and certification logic remain private.</p>
 `;
@@ -31,7 +33,8 @@ test("shows a plain-language non-link deployment status while approval is pendin
     deployed_at: null,
   });
 
-  assert.match(html, /Testnet deployment not yet approved/);
+  assert.match(html, /Local baseline verified\. Testnet deployment intentionally pending\./);
+  assert.match(html, /proposed 30-day scope/);
   assert.doesNotMatch(html, /href=/);
   assert.doesNotMatch(html, />null</);
 });

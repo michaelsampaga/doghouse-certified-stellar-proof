@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 
 const REQUIRED_COPY = [
   "Public proof. Private evidence.",
-  "Doghouse Certified is the platform. Stellar is the trust rail.",
+  "Doghouse Certified is the platform:",
+  "Stellar is the trust rail:",
+  "Stellar InstaAward · Technical baseline",
   "Synthetic Testnet proof — not a certification",
   "The Doghouse Certified platform, assessment evidence, and certification logic remain private.",
 ];
@@ -48,7 +50,7 @@ export function renderDeploymentEvidence(deployment) {
     const checksum = deployment.wasm_sha256
       ? evidenceRow("Local WASM SHA-256", deployment.wasm_sha256)
       : "";
-    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Testnet deployment not yet approved</strong><p>The reviewed local build is ready. No onchain transaction has been made.</p></div></div>${checksum}`;
+    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Local baseline verified. Testnet deployment intentionally pending.</strong><p>No Testnet transaction has been submitted. Deployment is part of the proposed 30-day scope and will begin only after award approval.</p></div></div>${checksum}`;
   }
 
   const contractUrl = `https://stellar.expert/explorer/testnet/contract/${encodeURIComponent(deployment.contract_id)}`;
