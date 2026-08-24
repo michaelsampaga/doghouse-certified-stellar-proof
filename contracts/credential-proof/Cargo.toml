@@ -1,0 +1,16 @@
+[package]
+name = "doghouse-credential-proof"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { version = "=27.0.4", default-features = false }
+
+[dev-dependencies]
+soroban-sdk = { version = "=27.0.4", features = ["testutils"] }
+

@@ -1,0 +1,11 @@
+target/
+dist/
+node_modules/
+.stellar/
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+.DS_Store
+
