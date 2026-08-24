@@ -23,6 +23,14 @@ pub enum DataKey {
     Credential(BytesN<32>),
 }
 
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CredentialRecord {
+    pub issuer: Address,
+    pub issued_at: u64,
+    pub expires_at: u64,
+}
+
 #[contractimpl]
 impl CredentialProof {
     pub fn initialize(env: Env, issuer: Address) -> Result<(), ContractError> {
@@ -34,6 +42,45 @@ impl CredentialProof {
 
         env.storage().instance().set(&DataKey::Issuer, &issuer);
         Ok(())
+    }
+
+    pub fn issue(
+        env: Env,
+        issuer: Address,
+        credential_commitment: BytesN<32>,
+        expires_at: u64,
+    ) -> Result<CredentialRecord, ContractError> {
+        issuer.require_auth();
+
+        let configured_issuer: Address = env
+            .storage()
+            .instance()
+            .get(&DataKey::Issuer)
+            .ok_or(ContractError::NotInitialized)?;
+        if configured_issuer != issuer {
+            return Err(ContractError::IssuerMismatch);
+        }
+        let issued_at = env.ledger().timestamp();
+        if expires_at <= issued_at {
+            return Err(ContractError::InvalidExpiry);
+        }
+        let key = DataKey::Credential(credential_commitment);
+        if env.storage().persistent().has(&key) {
+            return Err(ContractError::DuplicateCredential);
+        }
+        let record = CredentialRecord {
+            issuer,
+            issued_at,
+            expires_at,
+        };
+        env.storage().persistent().set(&key, &record);
+        Ok(record)
+    }
+
+    pub fn get_status(env: Env, credential_commitment: BytesN<32>) -> Option<CredentialRecord> {
+        env.storage()
+            .persistent()
+            .get(&DataKey::Credential(credential_commitment))
     }
 }
 
