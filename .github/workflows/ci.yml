@@ -21,7 +21,7 @@ jobs:
           rustup default 1.92.0
 
       - name: Install pinned Stellar CLI
-        run: cargo install --locked stellar-cli --version 27.1.0 --no-default-features
+        uses: stellar/stellar-cli@v27.1.0
 
       - name: Install Node.js 24
         uses: actions/setup-node@v4
