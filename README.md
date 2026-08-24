@@ -14,7 +14,7 @@ This repository is a **pre-award technical baseline**, not the proposed 30-day I
 - Data: synthetic only
 - Network: Stellar Testnet only
 - Testnet deployment: intentionally pending award approval
-- Public GitHub repository: not yet published
+- Public GitHub repository: [michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof)
 - Evidence site: local only; not yet published
 
 No contract ID, transaction hash, live URL, CI run, or production-readiness claim is made until independently verifiable evidence exists.

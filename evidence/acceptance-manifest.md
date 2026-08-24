@@ -1,6 +1,6 @@
 # Pre-award acceptance manifest
 
-This manifest maps every current claim to inspectable local evidence. External identifiers remain absent until Michael Sampaga separately approves Testnet deployment and publication.
+This manifest maps every current claim to inspectable evidence. Testnet identifiers remain absent until Michael Sampaga separately approves deployment.
 
 | Requirement or claim | Evidence |
 | --- | --- |
@@ -16,7 +16,7 @@ This manifest maps every current claim to inspectable local evidence. External i
 | Public/private copy boundary enforced | `scripts/check-site.test.mjs`; `npm run site:check` |
 | Toolchain pinned | `rust-toolchain.toml`, `contracts/credential-proof/Cargo.toml`, `.github/workflows/ci.yml` |
 | Local WASM checksum | `bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c`; reproduced by `stellar contract build` and `shasum -a 256` |
-| Public repository URL | Not published — awaiting Michael Sampaga's approval |
+| Public repository URL | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
 | Testnet contract ID | Not deployed — awaiting Michael Sampaga's approval |
 | Deployment transaction | Not deployed — awaiting Michael Sampaga's approval |
 | Synthetic issuance transaction | Not deployed — awaiting Michael Sampaga's approval |

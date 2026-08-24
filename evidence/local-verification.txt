@@ -33,7 +33,7 @@ Path: target/wasm32v1-none/release/doghouse_credential_proof.wasm
 SHA-256: bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c
 
 External state
-- Public GitHub repository: not created
+- Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof
 - Testnet identity: not generated
 - Testnet contract: not deployed
 - Testnet transactions: none submitted
