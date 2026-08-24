@@ -101,9 +101,7 @@ footer { display: grid; grid-template-columns: 1fr auto auto; gap: 40px; align-i
 footer p { margin: 4px 0; }
 .footer-brand { color: #fff; font-size: 17px; font-weight: 700; letter-spacing: -.02em; text-transform: none; }
 
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
-.hero .reveal { animation: hero-in .9s .1s ease forwards; }
+.hero .hero-content { opacity: 0; transform: translateY(24px); animation: hero-in .9s .1s ease forwards; }
 
 @keyframes hero-in { to { opacity: 1; transform: translateY(0); } }
 @keyframes breathe { 0%,100% { transform: translateY(-50%) scale(1); opacity: .75; } 50% { transform: translateY(-50%) scale(1.035); opacity: 1; } }
@@ -119,11 +117,12 @@ footer p { margin: 4px 0; }
   .boundary, .surface, .evidence, .reproduce { grid-template-columns: 1fr; gap: 54px; }
   .dark { padding-left: 28px; padding-right: 28px; }
   .evidence-row { grid-template-columns: 1fr; gap: 8px; }
+  .terminal pre { padding: 26px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
   footer { grid-template-columns: 1fr; gap: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .hero .hero-content { opacity: 1; transform: none; }
 }

@@ -43,14 +43,4 @@ async function loadDeploymentEvidence() {
   }
 }
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) entry.target.classList.add("is-visible");
-    }
-  },
-  { threshold: 0.15 },
-);
-
-for (const element of document.querySelectorAll(".reveal")) revealObserver.observe(element);
 await loadDeploymentEvidence();
