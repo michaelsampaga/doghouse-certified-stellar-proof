@@ -1,0 +1,47 @@
+name: Verify public proof
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.92.0 --profile minimal --component rustfmt,clippy --target wasm32v1-none
+          rustup default 1.92.0
+
+      - name: Install pinned Stellar CLI
+        run: cargo install --locked stellar-cli --version 27.1.0 --no-default-features
+
+      - name: Install Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify Rust formatting
+        run: cargo fmt --all --check
+
+      - name: Lint contract
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test contract
+        run: cargo test --workspace
+
+      - name: Build contract WASM
+        run: stellar contract build
+
+      - name: Test and build evidence page
+        run: |
+          npm test
+          npm run site:build
+          npm run site:check

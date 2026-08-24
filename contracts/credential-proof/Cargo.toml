@@ -2,6 +2,7 @@
 name = "doghouse-credential-proof"
 version = "0.1.0"
 edition = "2021"
+authors = ["Michael Sampaga <michael@doghouse.ph>"]
 license = "MIT"
 publish = false
 
@@ -13,4 +14,3 @@ soroban-sdk = { version = "=27.0.4", default-features = false }
 
 [dev-dependencies]
 soroban-sdk = { version = "=27.0.4", features = ["testutils"] }
-

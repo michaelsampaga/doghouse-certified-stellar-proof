@@ -1,6 +1,7 @@
 {
   "name": "doghouse-certified-stellar-proof",
   "version": "0.1.0",
+  "author": "Michael Sampaga <michael@doghouse.ph>",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,4 +13,3 @@
     "site:check": "node scripts/check-site.mjs"
   }
 }
-
