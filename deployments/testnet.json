@@ -1,0 +1,9 @@
+{
+  "network": "Stellar Testnet",
+  "status": "local-baseline-awaiting-deployment-approval",
+  "contract_id": null,
+  "deployment_transaction": null,
+  "issue_transaction": null,
+  "wasm_sha256": null,
+  "deployed_at": null
+}
