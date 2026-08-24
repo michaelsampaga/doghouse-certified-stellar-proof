@@ -22,7 +22,7 @@ function renderDeploymentEvidence(deployment) {
     const checksum = deployment.wasm_sha256
       ? evidenceRow("Local WASM SHA-256", deployment.wasm_sha256)
       : "";
-    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Deployment awaiting approval</strong><p>Local contract baseline is ready. No Testnet transaction has been submitted.</p></div></div>${checksum}`;
+    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Testnet deployment not yet approved</strong><p>The reviewed local build is ready. No onchain transaction has been made.</p></div></div>${checksum}`;
   }
 
   const contractUrl = `https://stellar.expert/explorer/testnet/contract/${encodeURIComponent(deployment.contract_id)}`;

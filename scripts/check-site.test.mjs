@@ -5,8 +5,10 @@ import { renderDeploymentEvidence, validateSiteSource } from "./check-site.mjs";
 
 const safeHtml = `
   <h1>Doghouse Certified</h1>
-  <p>Synthetic Testnet proof — not a venue certification</p>
-  <p>The Doghouse Certified platform and certification logic remain private.</p>
+  <p>Public proof. Private evidence.</p>
+  <p>Doghouse Certified is the platform. Stellar is the trust rail.</p>
+  <p>Synthetic Testnet proof — not a certification</p>
+  <p>The Doghouse Certified platform, assessment evidence, and certification logic remain private.</p>
 `;
 
 test("accepts the required public/private boundary language", () => {
@@ -18,7 +20,7 @@ test("rejects private-platform implementation references", () => {
   assert.ok(findings.some((finding) => finding.includes("private-system term")));
 });
 
-test("shows a non-link deployment status while approval is pending", () => {
+test("shows a plain-language non-link deployment status while approval is pending", () => {
   const html = renderDeploymentEvidence({
     network: "Stellar Testnet",
     status: "local-baseline-awaiting-deployment-approval",
@@ -29,7 +31,7 @@ test("shows a non-link deployment status while approval is pending", () => {
     deployed_at: null,
   });
 
-  assert.match(html, /Deployment awaiting approval/);
+  assert.match(html, /Testnet deployment not yet approved/);
   assert.doesNotMatch(html, /href=/);
   assert.doesNotMatch(html, />null</);
 });
