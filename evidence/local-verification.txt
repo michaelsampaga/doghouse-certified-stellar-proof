@@ -1,0 +1,42 @@
+Doghouse Certified Stellar Pre-Award Proof
+Local verification record
+
+Verified at: 2026-08-24T21:20:17+08:00
+Repository: doghouse-certified-stellar-proof
+Branch: codex/preaward-proof
+Verified source commit: be5b3ce5f184c43aea83ffb53fb7fca2bb2d2962
+
+Toolchain
+- rustc 1.92.0 (ded5c06cf 2025-12-08)
+- stellar 27.1.0 (8e402ea28202950b272fbabc34caad4d2f64fe87)
+- stellar-xdr 27.0.0 (5262803470be965e42f80023d12fba12808c774a)
+- Node.js v24.14.0
+- soroban-sdk 27.0.4 (Cargo.lock)
+
+Verification results
+- cargo fmt --all --check: PASS
+- cargo clippy --workspace --all-targets -- -D warnings: PASS
+- cargo test --workspace: PASS (9 contract tests; 0 failed)
+- stellar contract build: PASS
+- optimized WASM size: 2,719 bytes (3,107 bytes before optimization)
+- exported contract functions: get_status, initialize, issue
+- shasum -a 256: PASS and matches Stellar CLI build hash
+- npm test: PASS (5 evidence-page tests; 0 failed)
+- npm run site:build: PASS
+- npm run site:check: PASS
+- Stellar secret-key pattern scan: PASS (no match)
+- excluded lifecycle-function scan in executable/site files: PASS (no match)
+- responsive QA: PASS at 1440x1000 and 390x844; no page-level horizontal overflow
+
+Optimized WASM
+Path: target/wasm32v1-none/release/doghouse_credential_proof.wasm
+SHA-256: bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c
+
+External state
+- Public GitHub repository: not created
+- Testnet identity: not generated
+- Testnet contract: not deployed
+- Testnet transactions: none submitted
+- Evidence page: local only, not published
+
+This record verifies the local pre-award baseline only. It does not claim production certification readiness or completion of the proposed funded scope.

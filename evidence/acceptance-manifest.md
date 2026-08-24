@@ -15,7 +15,7 @@ This manifest maps every current claim to inspectable local evidence. External i
 | Static evidence page builds | Test `builds the static evidence page` |
 | Public/private copy boundary enforced | `scripts/check-site.test.mjs`; `npm run site:check` |
 | Toolchain pinned | `rust-toolchain.toml`, `contracts/credential-proof/Cargo.toml`, `.github/workflows/ci.yml` |
-| Local WASM checksum | To be inserted after final clean local verification |
+| Local WASM checksum | `bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c`; reproduced by `stellar contract build` and `shasum -a 256` |
 | Public repository URL | Not published — awaiting Michael Sampaga's approval |
 | Testnet contract ID | Not deployed — awaiting Michael Sampaga's approval |
 | Deployment transaction | Not deployed — awaiting Michael Sampaga's approval |
