@@ -10,9 +10,9 @@ It does not implement the Doghouse Certified platform.
 
 ```text
 synthetic BytesN<32> commitment
-  -> authenticated Testnet issuer
-  -> Soroban issue/get proof
-  -> deployment evidence page
+  -> locally authenticated synthetic issuer
+  -> undeployed Soroban issue/get baseline
+  -> local evidence page
 ```
 
 ## Components
@@ -27,13 +27,15 @@ synthetic BytesN<32> commitment
 
 The contract exposes exactly three methods: `initialize`, `issue`, and `get_status`.
 
+The current `initialize` method proves only that the supplied address authorized its own configuration. Because it is separate from deployment, it is not the trust root for a public deployment. Before an approved Testnet deployment, the intended issuer must be bound atomically during deployment. That deploy-safe change belongs to the proposed technical scope and is not represented as completed here.
+
 ### Deployment record
 
-`deployments/testnet.json` is the single source for public deployment identifiers. Null fields mean no corresponding external action has occurred. The repository never synthesizes or guesses contract or transaction IDs.
+`deployments/testnet.json` is the single source for public deployment identifiers. Null fields mean no corresponding external action has occurred. While the repository is in its pre-award state, automated checks require the exact pending status and null contract, transaction, and deployment-time fields. The repository never synthesizes or guesses identifiers.
 
 ### Evidence page
 
-`site/` contains a dependency-free static page. It reads the deployment record and exposes links only when real Testnet identifiers are present. It accepts no input and performs no contract lookup.
+`site/` contains a dependency-free static page. It reads the deployment record and exposes links only when a complete Testnet evidence set is present. Partial or malformed evidence fails closed and produces no explorer link. The page accepts no user input and performs no contract lookup.
 
 ## Trust and privacy boundary
 

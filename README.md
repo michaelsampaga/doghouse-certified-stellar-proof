@@ -1,5 +1,7 @@
 # Doghouse Certified × Stellar
 
+[![Verify public proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml)
+
 Doghouse Certified is an evidence-led certification platform for venues that want to welcome dogs clearly, safely, and professionally.
 
 This repository contains a minimal, public Soroban baseline for publishing a privacy-preserving Doghouse Certified credential record on Stellar Testnet.
@@ -15,9 +17,27 @@ This repository is a **pre-award technical baseline**, not the proposed 30-day I
 - Network: Stellar Testnet only
 - Testnet deployment: intentionally pending award approval
 - Public GitHub repository: [michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof)
+- Public CI: contract, site, boundary, deployment-lock, and checksum checks
 - Evidence site: local only; not yet published
 
-No contract ID, transaction hash, live URL, CI run, or production-readiness claim is made until independently verifiable evidence exists.
+No contract ID, transaction hash, live verifier URL, or production-readiness claim is made. Public CI verifies only the reproducible pre-award baseline described here.
+
+## Visual baseline
+
+These screenshots are **local pre-award artifacts** captured from the repository's current static evidence page. They document the presentation and reproducible local baseline only. They **do not demonstrate Testnet deployment**, a live verifier, funded lifecycle functions, production readiness, or certification authority.
+
+![Doghouse Certified Stellar pre-award technical baseline on desktop](docs/screenshots/pre-award-overview-desktop.png)
+
+<table>
+  <tr>
+    <th width="34%">Mobile overview</th>
+    <th width="66%">Local reviewer evidence</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/pre-award-overview-mobile.png" alt="Doghouse Certified Stellar pre-award technical baseline on mobile"></td>
+    <td><img src="docs/screenshots/pre-award-evidence-desktop.png" alt="Local baseline evidence with Testnet deployment explicitly pending"></td>
+  </tr>
+</table>
 
 ## What the proof stores
 
@@ -32,7 +52,7 @@ The repository contains no real assessment, identity, certificate, standards log
 
 ## Contract behavior
 
-- `initialize(issuer)` authenticates and stores one issuer. It can run only once.
+- `initialize(issuer)` authenticates and stores one issuer. It can run only once. This separate-initialization shape is an undeployed code baseline, not a public deployment procedure; any approved deployment must bind the intended issuer atomically as described in [SECURITY.md](SECURITY.md).
 - `issue(issuer, credential_commitment, expires_at)` authenticates the issuer, rejects an issuer mismatch, invalid expiry, or duplicate commitment, then stores the minimal record.
 - `get_status(credential_commitment)` returns the stored record or `None`. It does not dynamically evaluate expiry.
 
@@ -43,7 +63,8 @@ Required versions are pinned or documented:
 - Rust `1.92.0` with `wasm32v1-none`, `rustfmt`, and `clippy`
 - Stellar CLI `27.1.0`
 - `soroban-sdk` `27.0.4`
-- Node.js `24.x`
+- Node.js `24.14.0`
+- npm `11.9.0`
 
 Run:
 

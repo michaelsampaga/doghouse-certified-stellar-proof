@@ -23,10 +23,10 @@ jobs:
       - name: Install pinned Stellar CLI
         uses: stellar/stellar-cli@v27.1.0
 
-      - name: Install Node.js 24
+      - name: Install Node.js 24.14.0
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.14.0
 
       - name: Verify Rust formatting
         run: cargo fmt --all --check
@@ -39,6 +39,11 @@ jobs:
 
       - name: Build contract WASM
         run: stellar contract build
+
+      - name: Verify committed WASM checksum
+        run: |
+          expected="$(node -p 'JSON.parse(require("fs").readFileSync("deployments/testnet.json", "utf8")).wasm_sha256')"
+          echo "$expected  target/wasm32v1-none/release/doghouse_credential_proof.wasm" | sha256sum --check --strict -
 
       - name: Test and build evidence page
         run: |

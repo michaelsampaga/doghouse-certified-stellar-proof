@@ -4,6 +4,7 @@
   "author": "Michael Sampaga <michael@doghouse.ph>",
   "private": true,
   "type": "module",
+  "packageManager": "npm@11.9.0",
   "engines": {
     "node": ">=24 <25"
   },
