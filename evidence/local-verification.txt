@@ -1,10 +1,10 @@
 Doghouse Certified Stellar Pre-Award Proof
 Local verification record
 
-Verified at: 2026-08-24T21:41:07+08:00
+Verified at: 2026-09-02T07:57:27+08:00
 Repository: doghouse-certified-stellar-proof
 Branch: codex/preaward-proof
-Verified source commit: b54dce69fd3d103d985b99fe2b99a5c3f742704b
+Verified source commit: da13b33debac538843e18bfdd311d982c4e39c07
 
 Toolchain
 - rustc 1.92.0 (ded5c06cf 2025-12-08)
@@ -21,22 +21,27 @@ Verification results
 - optimized WASM size: 2,719 bytes (3,107 bytes before optimization)
 - exported contract functions: get_status, initialize, issue
 - shasum -a 256: PASS and matches Stellar CLI build hash
-- npm test: PASS (5 evidence-page tests; 0 failed)
+- npm test: PASS (10 evidence-page and repository-boundary tests; 0 failed)
 - npm run site:build: PASS
 - npm run site:check: PASS
+- pre-award deployment lock: PASS (status fixed; on-chain identifiers remain null)
+- incomplete deployment evidence: PASS (fails closed without explorer links)
+- committed WASM checksum enforcement: PASS (manifest value matches rebuilt artifact)
+- GitHub Actions YAML syntax: PASS (public run pending publication of this verified source)
 - Stellar secret-key pattern scan: PASS (no match)
 - excluded lifecycle-function scan in executable/site files: PASS (no match)
-- responsive QA: PASS at 1440x1000 and 390x844; no page-level horizontal overflow
+- reviewer screenshots: PASS at 1440x960 and 390x844; evidence section inspected at 1440px width
 
 Optimized WASM
 Path: target/wasm32v1-none/release/doghouse_credential_proof.wasm
 SHA-256: bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c
 
 External state
-- Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof
+- Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof (verified update pending separate publication approval)
 - Testnet identity: not generated
 - Testnet contract: not deployed
 - Testnet transactions: none submitted
 - Evidence page: local only, not published
 
 This record verifies the local pre-award baseline only. It does not claim production certification readiness or completion of the proposed funded scope.
+This evidence record is committed immediately after the verified source commit above; it contains no executable or presentation change.
