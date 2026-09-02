@@ -30,6 +30,16 @@ const preAwardDeployment = {
   deployed_at: null,
 };
 
+const completeDeployment = {
+  network: "Stellar Testnet",
+  status: "deployed",
+  contract_id: `C${"A".repeat(55)}`,
+  deployment_transaction: "a".repeat(64),
+  issue_transaction: "b".repeat(64),
+  wasm_sha256: preAwardDeployment.wasm_sha256,
+  deployed_at: "2026-09-02T00:00:00Z",
+};
+
 async function withSiteFixture(deployment, callback) {
   const rootDir = await mkdtemp(join(tmpdir(), "doghouse-site-check-"));
 
@@ -98,19 +108,40 @@ test("fails closed when deployed evidence is incomplete", () => {
   assert.doesNotMatch(html, /CA_PARTIAL_CONTRACT/);
 });
 
-test("renders populated evidence as Testnet-only links", () => {
+test("fails closed on whitespace deployment placeholders", () => {
   const html = renderDeploymentEvidence({
-    network: "Stellar Testnet",
-    status: "deployed",
-    contract_id: "CA_TEST_CONTRACT",
-    deployment_transaction: "deploy-hash",
-    issue_transaction: "issue-hash",
-    wasm_sha256: preAwardDeployment.wasm_sha256,
-    deployed_at: "2026-08-24T00:00:00Z",
+    ...completeDeployment,
+    contract_id: " ",
+    deployment_transaction: " ",
+    issue_transaction: " ",
+    deployed_at: " ",
   });
 
+  assert.match(html, /Evidence incomplete/);
+  assert.doesNotMatch(html, /href=/);
+});
+
+test("fails closed on malformed deployment identifiers", () => {
+  const invalidFields = {
+    contract_id: "not-a-contract",
+    deployment_transaction: "not-a-transaction",
+    issue_transaction: "also-not-a-transaction",
+    wasm_sha256: "not-a-checksum",
+    deployed_at: "not-a-timestamp",
+  };
+
+  for (const [field, value] of Object.entries(invalidFields)) {
+    const html = renderDeploymentEvidence({ ...completeDeployment, [field]: value });
+    assert.match(html, /Evidence incomplete/, `${field} should fail closed`);
+    assert.doesNotMatch(html, /href=/, `${field} should not produce explorer links`);
+  }
+});
+
+test("renders populated evidence as Testnet-only links", () => {
+  const html = renderDeploymentEvidence(completeDeployment);
+
   assert.match(html, /Testnet-only/);
-  assert.match(html, /CA_TEST_CONTRACT/);
+  assert.ok(html.includes(completeDeployment.contract_id));
   assert.match(html, /stellar.expert\/explorer\/testnet\/contract/);
   assert.match(html, /stellar.expert\/explorer\/testnet\/tx/);
 });

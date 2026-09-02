@@ -15,7 +15,7 @@ This manifest maps every current claim to inspectable evidence. Testnet identifi
 | Static evidence page builds | Test `builds the static evidence page` |
 | Public/private copy boundary enforced | `scripts/check-site.test.mjs`; `npm run site:check` |
 | Pre-award deployment remains locked | Tests `blocks on-chain identifiers while the pre-award deployment lock is active` and `blocks a deployment-status change before award approval`; `npm run site:check` |
-| Partial deployment evidence fails closed | Test `fails closed when deployed evidence is incomplete` |
+| Partial or malformed deployment evidence fails closed | Tests `fails closed when deployed evidence is incomplete`, `fails closed on whitespace deployment placeholders`, and `fails closed on malformed deployment identifiers` |
 | Reviewer-facing visual baseline is present | `docs/screenshots/`; screenshot integrity test in `scripts/check-site.test.mjs` |
 | Toolchain pinned | `rust-toolchain.toml`, `contracts/credential-proof/Cargo.toml`, `.github/workflows/ci.yml` |
 | Local WASM checksum | `bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c`; reproduced locally and checked against `deployments/testnet.json` in public CI |

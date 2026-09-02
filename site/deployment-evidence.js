@@ -5,7 +5,10 @@ const ONCHAIN_FIELDS = [
   "issue_transaction",
   "deployed_at",
 ];
+const CONTRACT_ID_PATTERN = /^C[A-Z2-7]{55}$/;
+const TRANSACTION_HASH_PATTERN = /^[0-9a-f]{64}$/;
 const SHA256_PATTERN = /^[0-9a-f]{64}$/;
+const RFC3339_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
 
 function escapeHtml(value) {
   return String(value)
@@ -24,8 +27,12 @@ function evidenceRow(label, value, href) {
   return `<div class="evidence-row"><dt>${escapeHtml(label)}</dt><dd>${content}</dd></div>`;
 }
 
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.length > 0;
+function isRfc3339Timestamp(value) {
+  return (
+    typeof value === "string" &&
+    RFC3339_PATTERN.test(value) &&
+    !Number.isNaN(Date.parse(value))
+  );
 }
 
 function isPendingEvidence(deployment) {
@@ -41,7 +48,10 @@ function isCompleteDeploymentEvidence(deployment) {
   return (
     deployment.network === "Stellar Testnet" &&
     deployment.status === "deployed" &&
-    ONCHAIN_FIELDS.every((field) => isNonEmptyString(deployment[field])) &&
+    CONTRACT_ID_PATTERN.test(deployment.contract_id) &&
+    TRANSACTION_HASH_PATTERN.test(deployment.deployment_transaction) &&
+    TRANSACTION_HASH_PATTERN.test(deployment.issue_transaction) &&
+    isRfc3339Timestamp(deployment.deployed_at) &&
     SHA256_PATTERN.test(deployment.wasm_sha256)
   );
 }
