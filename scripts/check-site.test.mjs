@@ -20,9 +20,9 @@ const safeHtml = `
   <p>The Doghouse Certified platform, assessment evidence, and certification logic remain private.</p>
 `;
 
-const preAwardDeployment = {
+const pendingEvidence = {
   network: "Stellar Testnet",
-  status: "local-baseline-awaiting-deployment-approval",
+  status: "pending-evidence",
   contract_id: null,
   deployment_transaction: null,
   issue_transaction: null,
@@ -36,7 +36,7 @@ const completeDeployment = {
   contract_id: `C${"A".repeat(55)}`,
   deployment_transaction: "a".repeat(64),
   issue_transaction: "b".repeat(64),
-  wasm_sha256: preAwardDeployment.wasm_sha256,
+  wasm_sha256: pendingEvidence.wasm_sha256,
   deployed_at: "2026-09-02T00:00:00Z",
 };
 
@@ -66,8 +66,8 @@ test("rejects private-platform implementation references", () => {
   assert.ok(findings.some((finding) => finding.includes("private-system term")));
 });
 
-test("shows a plain-language non-link deployment status while approval is pending", () => {
-  const html = renderDeploymentEvidence(preAwardDeployment);
+test("shows a plain-language non-link status while deployment evidence is pending", () => {
+  const html = renderDeploymentEvidence(pendingEvidence);
 
   assert.match(html, /Local baseline verified\. Testnet deployment pending\./);
   assert.match(html, /No Testnet transaction is represented/);
@@ -75,20 +75,20 @@ test("shows a plain-language non-link deployment status while approval is pendin
   assert.doesNotMatch(html, />null</);
 });
 
-test("blocks on-chain identifiers while the pre-award deployment lock is active", async () => {
+test("rejects on-chain identifiers in a pending evidence record", async () => {
   await withSiteFixture(
-    { ...preAwardDeployment, contract_id: "CA_UNAPPROVED_CONTRACT" },
+    { ...pendingEvidence, contract_id: "CA_INCOMPLETE_CONTRACT" },
     async (rootDir) => {
       await assert.rejects(
         checkSite({ rootDir }),
-        /pre-award deployment lock requires contract_id to remain null/,
+        /pending evidence record requires contract_id to remain null/,
       );
     },
   );
 });
 
-test("blocks a deployment-status change before award approval", async () => {
-  await withSiteFixture({ ...preAwardDeployment, status: "deployed" }, async (rootDir) => {
+test("rejects deployed status without complete identifiers", async () => {
+  await withSiteFixture({ ...pendingEvidence, status: "deployed" }, async (rootDir) => {
     await assert.rejects(
       checkSite({ rootDir }),
       /deployed evidence requires a valid contract_id/,
@@ -104,7 +104,7 @@ test("accepts a complete Testnet deployment evidence record", async () => {
 
 test("fails closed when deployed evidence is incomplete", () => {
   const html = renderDeploymentEvidence({
-    ...preAwardDeployment,
+    ...pendingEvidence,
     status: "deployed",
     contract_id: "CA_PARTIAL_CONTRACT",
   });

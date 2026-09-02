@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-The current code is a pre-award, synthetic-data proof on Stellar Testnet. It is not supported for production certification, identity, financial, or Mainnet use.
+The current code is a pre-award, synthetic-data proof on Stellar Testnet. It is not supported for production certification, identity, financial, or production-network use.
 
 Security reports about this repository may be sent to `michael@doghouse.ph`. Please include reproduction steps and avoid placing secrets or personal data in the report.
 
@@ -16,7 +16,7 @@ Security reports about this repository may be sent to `michael@doghouse.ph`. Ple
 
 ## Secret handling
 
-No Stellar secret is required for local tests or builds. Testnet deployment uses a dedicated disposable identity held in the Stellar CLI's secure local configuration, separate from any Mainnet or Freighter account. Secret values must never enter source files, command arguments captured in logs, screenshots, issues, commits, or chat.
+No Stellar secret is required for local tests or builds. Testnet deployment uses a dedicated disposable identity held in the Stellar CLI's secure local configuration, separate from any production or funding-recipient wallet. Secret values must never enter source files, command arguments captured in logs, screenshots, issues, commits, or chat.
 
 ## Known non-production limitations
 

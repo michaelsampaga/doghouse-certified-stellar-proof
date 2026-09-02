@@ -16,7 +16,7 @@ Dog-friendly claims are easy to publish but difficult to verify consistently. Do
 
 Doghouse Certified keeps standards, evidence, identities, and certification decisions private. A narrow Soroban contract stores only an authorized issuer address, an opaque 32-byte synthetic commitment, and issue/expiry timestamps on Stellar Testnet. This creates an inspectable trust rail without placing the proprietary certification engine or sensitive evidence on-chain.
 
-This is a **pre-award feasibility baseline**. Issuer-binding hardening, the synthetic smoke deployment, and the static evidence-site publication are complete pre-award feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
+This is a **pre-award feasibility baseline**. The synthetic smoke deployment and static evidence-site publication are complete existing feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
 
 ## Features
 
@@ -42,6 +42,7 @@ Stellar proves that the configured issuer recorded the displayed commitment and 
 | Evidence | Reviewer path |
 | --- | --- |
 | Public repository | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
+| Final 30-day SOW | [Google Docs — Doghouse Certified InstaAward](https://docs.google.com/document/d/1hCirkxDRU1Yw3OCpABh-6hY3yRVrTMP2VgZXMNNl_EA/edit?usp=sharing) |
 | Public CI | [Verify public proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml) |
 | Evidence site | [michaelsampaga.github.io/doghouse-certified-stellar-proof](https://michaelsampaga.github.io/doghouse-certified-stellar-proof/) |
 | Testnet Contract ID | [`CAZLWQNO…X4ROZJ5U`](https://stellar.expert/explorer/testnet/contract/CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U) |
@@ -125,7 +126,7 @@ The following remain in the proposed 30-day InstaAward scope or later production
 - completed-lifecycle Testnet deployment and positive/negative transaction evidence;
 - final reproducibility package, acceptance evidence, and tagged release;
 - SDK or private-platform integration, which remains outside the InstaAward scope;
-- Mainnet deployment and production security readiness, which remain future work.
+- Production-network deployment and security readiness, which remain future work.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), and the [acceptance manifest](evidence/acceptance-manifest.md) for the exact boundary.
 

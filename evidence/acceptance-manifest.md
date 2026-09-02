@@ -14,7 +14,7 @@ This manifest maps every current claim to inspectable evidence. The committed de
 | Synthetic record can be issued and read | Test `authorized_issuer_can_issue_and_read_a_synthetic_commitment` |
 | Static evidence page builds | Test `builds the static evidence page` |
 | Public/private copy boundary enforced | `scripts/check-site.test.mjs`; `npm run site:check` |
-| Deployment evidence is all-or-nothing | Tests `blocks on-chain identifiers while the pre-award deployment lock is active`, `blocks a deployment-status change before award approval`, and `accepts a complete Testnet deployment evidence record`; `npm run site:check` |
+| Deployment evidence is all-or-nothing | Tests `rejects on-chain identifiers in a pending evidence record`, `rejects deployed status without complete identifiers`, and `accepts a complete Testnet deployment evidence record`; `npm run site:check` |
 | Partial or malformed deployment evidence fails closed | Tests `fails closed when deployed evidence is incomplete`, `fails closed on whitespace deployment placeholders`, and `fails closed on malformed deployment identifiers` |
 | Reviewer-facing visual baseline is present | `docs/screenshots/`; screenshot integrity test in `scripts/check-site.test.mjs` |
 | Toolchain pinned | `rust-toolchain.toml`, `contracts/credential-proof/Cargo.toml`, `.github/workflows/ci.yml` |
@@ -29,4 +29,4 @@ This manifest maps every current claim to inspectable evidence. The committed de
 
 ## Acceptance boundary
 
-Passing this manifest demonstrates only a reproducible pre-award feasibility baseline with synthetic data. It does not demonstrate funded lifecycle work, private-platform integration, a live walletless verifier, production certification readiness, or Mainnet readiness. Any smoke deployment and static evidence-site publication recorded here are pre-award work and excluded from the proposed funded 160 hours.
+Passing this manifest demonstrates only a reproducible pre-award feasibility baseline with synthetic data. It does not demonstrate funded lifecycle work, private-platform integration, a live walletless verifier, production certification readiness, or production-network readiness. Any smoke deployment and static evidence-site publication recorded here are pre-award work and excluded from the proposed funded 160 hours.

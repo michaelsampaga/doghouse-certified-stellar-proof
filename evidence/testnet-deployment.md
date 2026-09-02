@@ -44,4 +44,4 @@ RPC lookups reported `SUCCESS` for the deployment transaction at ledger `4460658
 
 ## Scope boundary
 
-This smoke proof establishes that the accountable builder can compile, authorize, deploy, write, and read a minimal Soroban contract. It does not include suspend/withdraw transitions, status precedence, dynamic expiry evaluation, canonical private-record serialization, the walletless verifier, private-platform integration, Mainnet deployment, or production security claims. Those remain in the proposed funded scope or later production work as stated in the SOW.
+This smoke proof establishes that the accountable builder can compile, authorize, deploy, write, and read a minimal Soroban contract. It does not include suspend/withdraw transitions, status precedence, dynamic expiry evaluation, canonical private-record serialization, the walletless verifier, private-platform integration, production-network deployment, or production security claims. Those remain in the proposed funded scope or later production work as stated in the SOW.

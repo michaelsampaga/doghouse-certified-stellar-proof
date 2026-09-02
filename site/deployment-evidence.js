@@ -1,4 +1,4 @@
-const PRE_AWARD_STATUS = "local-baseline-awaiting-deployment-approval";
+const PENDING_EVIDENCE_STATUS = "pending-evidence";
 const ONCHAIN_FIELDS = [
   "contract_id",
   "deployment_transaction",
@@ -38,7 +38,7 @@ function isRfc3339Timestamp(value) {
 function isPendingEvidence(deployment) {
   return (
     deployment.network === "Stellar Testnet" &&
-    deployment.status === PRE_AWARD_STATUS &&
+    deployment.status === PENDING_EVIDENCE_STATUS &&
     ONCHAIN_FIELDS.every((field) => deployment[field] === null) &&
     SHA256_PATTERN.test(deployment.wasm_sha256)
   );
@@ -63,10 +63,10 @@ export function validateDeploymentEvidence(deployment) {
     findings.push("deployment network must be Stellar Testnet");
   }
 
-  if (deployment.status === PRE_AWARD_STATUS) {
+  if (deployment.status === PENDING_EVIDENCE_STATUS) {
     for (const field of ONCHAIN_FIELDS) {
       if (deployment[field] !== null) {
-        findings.push(`pre-award deployment lock requires ${field} to remain null`);
+        findings.push(`pending evidence record requires ${field} to remain null`);
       }
     }
     if (!SHA256_PATTERN.test(deployment.wasm_sha256)) {
@@ -93,7 +93,7 @@ export function validateDeploymentEvidence(deployment) {
     return findings;
   }
 
-  findings.push(`deployment status must be ${PRE_AWARD_STATUS} or deployed`);
+  findings.push(`deployment status must be ${PENDING_EVIDENCE_STATUS} or deployed`);
 
   return findings;
 }
