@@ -4,17 +4,21 @@
 
 **Doghouse Certified is the platform. Stellar is the trust rail.**
 
-This public repository isolates one privacy-preserving Stellar feasibility proof from the private Doghouse Certified product. The baseline binds one authorized Testnet issuer at deployment, records one opaque synthetic credential commitment, and makes that minimal record independently readable.
+Doghouse Certified is a standards-led certification platform for dog-welcoming venues. It structures a venue-scoped readiness assessment across six pillars, keeps evidence and findings private, requires independent review and an authorized human decision, and publishes a clear credential status for guests.
+
+The platform is in private beta, demonstrates its workflow with synthetic records, and is preparing its first external café pilot. The proposed 30-day Stellar integration will make the issuer-recorded lifecycle status independently checkable without exposing the assessment behind it.
+
+This public repository isolates a narrower, pre-award Soroban feasibility proof from the private product. The baseline binds one authorized Testnet issuer at deployment, records one opaque synthetic credential commitment, and makes that minimal issue/read record independently readable.
 
 It is not a production certification system. It contains no Doghouse Certified standards, assessment evidence, customer data, reviewer rationale, scoring logic, or private-platform code.
 
 ## Problem
 
-Dog-friendly claims are easy to publish but difficult to verify consistently. Doghouse Certified addresses the private assessment and certification process; however, a third party should be able to confirm the provenance and recorded validity window of a credential without receiving the evidence behind the certification decision.
+“Dog-friendly” claims are easy to publish but rarely show what was assessed, who governed the decision, or whether a venue still meets the standard. Venue operators need a practical route to readiness, while dog guardians and guests need a current trust signal rather than an unsupported label.
 
 ## Solution
 
-Doghouse Certified keeps standards, evidence, identities, and certification decisions private. A narrow Soroban contract stores only an authorized issuer address, an opaque 32-byte synthetic commitment, and issue/expiry timestamps on Stellar Testnet. This creates an inspectable trust rail without placing the proprietary certification engine or sensitive evidence on-chain.
+Doghouse Certified turns a versioned operating standard, private evidence assessment, independent review, corrective action, and an authorized human decision into a clear public credential status. The proposed Soroban lifecycle will store only the minimum record needed to verify the issuer-recorded status on Stellar Testnet; standards, evidence, identities, reviewer reasoning, and certification logic stay private.
 
 This is a **pre-award feasibility baseline**. The synthetic smoke deployment and static evidence-site publication are complete existing feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
 
@@ -53,13 +57,13 @@ Stellar proves that the configured issuer recorded the displayed commitment and 
 | Exact smoke evidence | [`evidence/testnet-deployment.md`](evidence/testnet-deployment.md) |
 | Acceptance map | [`evidence/acceptance-manifest.md`](evidence/acceptance-manifest.md) |
 
-Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and fourteen Node evidence/boundary tests.
+Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and nineteen Node evidence/boundary tests.
 
 ## Product Screenshots
 
-These repository screenshots document the reviewer-facing evidence page. The linked contract and transaction records—not screenshots—are the authoritative on-chain proof. Neither the screenshots nor the evidence site prove a funded walletless verifier, completed lifecycle functions, production readiness, or certification authority.
+These repository screenshots document the product-first reviewer journey and its current Testnet evidence. The linked contract and transaction records—not screenshots—are the authoritative on-chain proof. Neither the screenshots nor the site prove a funded walletless verifier, completed lifecycle functions, production readiness, or certification authority.
 
-![Doghouse Certified Stellar technical baseline on desktop](docs/screenshots/pre-award-overview-desktop.png)
+![Doghouse Certified product and trust-rail overview on desktop](docs/screenshots/pre-award-overview-desktop.png)
 
 <table>
   <tr>
@@ -67,8 +71,8 @@ These repository screenshots document the reviewer-facing evidence page. The lin
     <th width="66%">Reviewer evidence</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/pre-award-overview-mobile.png" alt="Doghouse Certified Stellar technical baseline on mobile"></td>
-    <td><img src="docs/screenshots/pre-award-evidence-desktop.png" alt="Doghouse Certified Stellar baseline evidence"></td>
+    <td><img src="docs/screenshots/pre-award-overview-mobile.png" alt="Doghouse Certified product overview on mobile"></td>
+    <td><img src="docs/screenshots/pre-award-evidence-desktop.png" alt="Doghouse Certified current Testnet evidence"></td>
   </tr>
 </table>
 

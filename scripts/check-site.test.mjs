@@ -11,13 +11,26 @@ import { checkSite, renderDeploymentEvidence, validateSiteSource } from "./check
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const safeHtml = `
-  <h1>Doghouse Certified</h1>
+  <nav>
+    <a href="#solution">Solution</a>
+    <a href="#workflow">How it works</a>
+    <a href="#stellar">Why Stellar</a>
+    <a href="#evidence">Current proof</a>
+  </nav>
+  <section id="solution">
+    <h1>Turn “dog-friendly” from a claim into a credential people can trust.</h1>
+    <p>Doghouse Certified is a standards-led certification platform for dog-welcoming venues.</p>
+    <p>Versioned controls across six pillars guide a private evidence assessment, independent review, and authorized human decision.</p>
+    <p>The platform is in private beta and currently demonstrates its workflow with synthetic records.</p>
+    <p>Private beta · Synthetic demonstration records · First external café pilot in preparation</p>
+  </section>
+  <section id="workflow"><h2>How Doghouse Certified works</h2></section>
+  <section id="stellar"><h2>Stellar is the proposed public trust rail.</h2><p>30-day target on Stellar Testnet</p></section>
+  <section id="evidence"><h2>Existing Testnet proof</h2><p>The core Soroban issue/read path is already demonstrated.</p></section>
   <p>Public proof. Private evidence.</p>
-  <p>Doghouse Certified is the platform: an evidence-led certification system for venues.</p>
-  <p>Stellar is the trust rail: a minimal public record.</p>
-  <p>Stellar InstaAward · Technical baseline</p>
-  <p>Synthetic Testnet proof — not a certification</p>
   <p>The Doghouse Certified platform, assessment evidence, and certification logic remain private.</p>
+  <a href="https://docs.google.com/document/d/1hCirkxDRU1Yw3OCpABh-6hY3yRVrTMP2VgZXMNNl_EA/edit?usp=sharing">Read the Statement of Work</a>
+  <a href="https://github.com/michaelsampaga/doghouse-certified-stellar-proof">Inspect the public repository</a>
 `;
 
 const pendingEvidence = {
@@ -57,8 +70,26 @@ async function withSiteFixture(deployment, callback) {
   }
 }
 
-test("accepts the required public/private boundary language", () => {
+test("accepts a product-first reviewer journey with public/private boundary language", () => {
   assert.deepEqual(validateSiteSource(safeHtml), []);
+});
+
+test("rejects a reviewer journey that presents technical evidence before the product workflow", () => {
+  const findings = validateSiteSource(
+    safeHtml
+      .replace('<section id="workflow"><h2>How Doghouse Certified works</h2></section>', "")
+      .replace(
+        '<section id="evidence"><h2>Existing Testnet proof</h2></section>',
+        '<section id="evidence"><h2>Existing Testnet proof</h2></section><section id="workflow"><h2>How Doghouse Certified works</h2></section>',
+      ),
+  );
+
+  assert.ok(findings.some((finding) => finding.includes("section order")));
+});
+
+test("rejects the obsolete 30-control product claim", () => {
+  const findings = validateSiteSource(`${safeHtml}<p>30 controls</p>`);
+  assert.ok(findings.some((finding) => finding.includes("unsupported product claim")));
 });
 
 test("rejects private-platform implementation references", () => {
@@ -191,5 +222,42 @@ test("keeps all reviewer-facing baseline screenshots in the repository", () => {
       "89504e470d0a1a0a",
       `${screenshot} should contain PNG bytes`,
     );
+  }
+});
+
+test("keeps every local site image present and encoded as declared", () => {
+  const html = readFileSync(join(repositoryRoot, "site", "index.html"), "utf8");
+  const imageSources = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((match) => match[1]);
+
+  assert.ok(imageSources.length >= 3, "site should include the approved Doghouse visual assets");
+
+  for (const source of imageSources) {
+    assert.ok(!source.startsWith("http"), `${source} should be committed locally`);
+    const bytes = readFileSync(join(repositoryRoot, "site", source));
+    assert.ok(bytes.length > 20_000, `${source} should contain a production-quality image`);
+
+    if (source.endsWith(".png")) {
+      assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    } else if (source.endsWith(".webp")) {
+      assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF");
+      assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP");
+    } else {
+      assert.fail(`${source} uses an unsupported image extension`);
+    }
+  }
+});
+
+test("does not publish the private readiness-review capture", () => {
+  const html = readFileSync(join(repositoryRoot, "site", "index.html"), "utf8");
+
+  assert.doesNotMatch(html, /readiness-review-synthetic/i);
+  assert.doesNotMatch(html, /firebase auth|weighted score|reviewer rationale/i);
+});
+
+test("attributes the public submission content to Michael Sampaga", () => {
+  const html = readFileSync(join(repositoryRoot, "site", "index.html"), "utf8");
+
+  for (const name of ["author", "creator", "copyright"]) {
+    assert.match(html, new RegExp(`<meta name="${name}" content="Michael Sampaga"`));
   }
 });
