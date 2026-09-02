@@ -4,6 +4,6 @@
   "contract_id": null,
   "deployment_transaction": null,
   "issue_transaction": null,
-  "wasm_sha256": "bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c",
+  "wasm_sha256": "835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae",
   "deployed_at": null
 }

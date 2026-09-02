@@ -4,10 +4,10 @@ import { fileURLToPath } from "node:url";
 
 import {
   renderDeploymentEvidence,
-  validatePreAwardDeployment,
+  validateDeploymentEvidence,
 } from "../site/deployment-evidence.js";
 
-export { renderDeploymentEvidence, validatePreAwardDeployment };
+export { renderDeploymentEvidence, validateDeploymentEvidence };
 
 const REQUIRED_COPY = [
   "Public proof. Private evidence.",
@@ -40,7 +40,7 @@ export async function checkSite({ rootDir }) {
   const deployment = JSON.parse(
     await readFile(path.join(rootDir, "deployments", "testnet.json"), "utf8"),
   );
-  const findings = [...validateSiteSource(source), ...validatePreAwardDeployment(deployment)];
+  const findings = [...validateSiteSource(source), ...validateDeploymentEvidence(deployment)];
   if (findings.length) throw new Error(findings.join("\n"));
 }
 

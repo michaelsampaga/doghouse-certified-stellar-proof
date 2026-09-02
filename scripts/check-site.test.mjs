@@ -26,7 +26,7 @@ const preAwardDeployment = {
   contract_id: null,
   deployment_transaction: null,
   issue_transaction: null,
-  wasm_sha256: "bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c",
+  wasm_sha256: "835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae",
   deployed_at: null,
 };
 
@@ -69,8 +69,8 @@ test("rejects private-platform implementation references", () => {
 test("shows a plain-language non-link deployment status while approval is pending", () => {
   const html = renderDeploymentEvidence(preAwardDeployment);
 
-  assert.match(html, /Local baseline verified\. Testnet deployment intentionally pending\./);
-  assert.match(html, /proposed 30-day scope/);
+  assert.match(html, /Local baseline verified\. Testnet deployment pending\./);
+  assert.match(html, /No Testnet transaction is represented/);
   assert.doesNotMatch(html, /href=/);
   assert.doesNotMatch(html, />null</);
 });
@@ -91,8 +91,14 @@ test("blocks a deployment-status change before award approval", async () => {
   await withSiteFixture({ ...preAwardDeployment, status: "deployed" }, async (rootDir) => {
     await assert.rejects(
       checkSite({ rootDir }),
-      /pre-award deployment lock requires status local-baseline-awaiting-deployment-approval/,
+      /deployed evidence requires a valid contract_id/,
     );
+  });
+});
+
+test("accepts a complete Testnet deployment evidence record", async () => {
+  await withSiteFixture(completeDeployment, async (rootDir) => {
+    await assert.doesNotReject(checkSite({ rootDir }));
   });
 });
 
@@ -146,12 +152,28 @@ test("renders populated evidence as Testnet-only links", () => {
   assert.match(html, /stellar.expert\/explorer\/testnet\/tx/);
 });
 
-test("documents the local-only visual baseline without implying Testnet deployment", () => {
+test("uses the requested reviewer headings without claiming funded verifier work", () => {
   const readme = readFileSync(join(repositoryRoot, "README.md"), "utf8");
 
-  assert.match(readme, /## Visual baseline/);
-  assert.match(readme, /local pre-award artifacts/i);
-  assert.match(readme, /do not demonstrate Testnet deployment/i);
+  for (const heading of [
+    "Problem",
+    "Solution",
+    "Features",
+    "How Stellar Is Used",
+    "Product Screenshots",
+    "Team",
+  ]) {
+    assert.match(readme, new RegExp(`^## ${heading}$`, "m"));
+  }
+  assert.match(readme, /not the funded walletless verifier/i);
+  assert.match(readme, /not part of the proposed funded 160 hours/i);
+});
+
+test("describes atomic issuer binding instead of a public initializer", () => {
+  const html = readFileSync(join(repositoryRoot, "site", "index.html"), "utf8");
+
+  assert.match(html, /<code>atomic deployment<\/code>/);
+  assert.doesNotMatch(html, /<code>initialize<\/code>/);
 });
 
 test("keeps all reviewer-facing baseline screenshots in the repository", () => {

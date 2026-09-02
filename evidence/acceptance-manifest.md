@@ -1,11 +1,11 @@
-# Pre-award acceptance manifest
+# Baseline acceptance manifest
 
-This manifest maps every current claim to inspectable evidence. Testnet identifiers remain absent until Michael Sampaga separately approves deployment.
+This manifest maps every current claim to inspectable evidence. Null Testnet identifiers mean no corresponding transaction is claimed; after deployment, all required evidence fields must be populated together.
 
 | Requirement or claim | Evidence |
 | --- | --- |
-| Contract exposes only three methods | `contracts/credential-proof/src/lib.rs`; optimized WASM exports reported by `stellar contract build` |
-| Initialization requires auth from the supplied address | Test `initialization_requires_issuer_authentication`; deploy-time trust-boundary prerequisite in `SECURITY.md` |
+| Contract exposes only one constructor and two public calls | `contracts/credential-proof/src/lib.rs`; optimized WASM exports `__constructor`, `issue`, and `get_status` |
+| Issuer is bound atomically at deployment | Test `constructor_binds_the_issuer_before_the_first_public_call`; constructor source in `contracts/credential-proof/src/lib.rs`; signed Testnet deployment supplies end-to-end evidence |
 | Issuance requires issuer auth | Test `issue_requires_issuer_authentication` |
 | Only configured issuer may issue | Test `non_issuer_address_returns_issuer_mismatch` |
 | Duplicate commitment rejected | Test `duplicate_commitment_is_rejected` |
@@ -14,18 +14,18 @@ This manifest maps every current claim to inspectable evidence. Testnet identifi
 | Synthetic record can be issued and read | Test `authorized_issuer_can_issue_and_read_a_synthetic_commitment` |
 | Static evidence page builds | Test `builds the static evidence page` |
 | Public/private copy boundary enforced | `scripts/check-site.test.mjs`; `npm run site:check` |
-| Pre-award deployment remains locked | Tests `blocks on-chain identifiers while the pre-award deployment lock is active` and `blocks a deployment-status change before award approval`; `npm run site:check` |
+| Deployment evidence is all-or-nothing | Tests `blocks on-chain identifiers while the pre-award deployment lock is active`, `blocks a deployment-status change before award approval`, and `accepts a complete Testnet deployment evidence record`; `npm run site:check` |
 | Partial or malformed deployment evidence fails closed | Tests `fails closed when deployed evidence is incomplete`, `fails closed on whitespace deployment placeholders`, and `fails closed on malformed deployment identifiers` |
 | Reviewer-facing visual baseline is present | `docs/screenshots/`; screenshot integrity test in `scripts/check-site.test.mjs` |
 | Toolchain pinned | `rust-toolchain.toml`, `contracts/credential-proof/Cargo.toml`, `.github/workflows/ci.yml` |
-| Local WASM checksum | `bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c`; reproduced locally and checked against `deployments/testnet.json` in public CI |
+| Reproducible WASM checksum | `835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae`; reproduced locally and checked against `deployments/testnet.json` in public CI |
 | Public CI | `.github/workflows/ci.yml`; badge and run history linked from `README.md` |
 | Public repository URL | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
-| Testnet contract ID | Not deployed — awaiting Michael Sampaga's approval |
-| Deployment transaction | Not deployed — awaiting Michael Sampaga's approval |
-| Synthetic issuance transaction | Not deployed — awaiting Michael Sampaga's approval |
-| Public evidence-page URL | Not published — awaiting Michael Sampaga's approval |
+| Testnet Contract ID | Pending; populated only from the real deployment result |
+| Deployment transaction | Pending; populated only from the real deployment result |
+| Synthetic issuance transaction | Pending; populated only from the real issue result |
+| Public evidence-page URL | Pending publication through the repository's Pages workflow |
 
 ## Acceptance boundary
 
-Passing this manifest demonstrates only a reproducible pre-award baseline with synthetic data. It does not demonstrate funded lifecycle work, private-platform integration, a live walletless verifier, production certification readiness, or Mainnet readiness.
+Passing this manifest demonstrates only a reproducible pre-award feasibility baseline with synthetic data. It does not demonstrate funded lifecycle work, private-platform integration, a live walletless verifier, production certification readiness, or Mainnet readiness. Any smoke deployment and static evidence-site publication recorded here are pre-award work and excluded from the proposed funded 160 hours.

@@ -56,30 +56,51 @@ function isCompleteDeploymentEvidence(deployment) {
   );
 }
 
-export function validatePreAwardDeployment(deployment) {
+export function validateDeploymentEvidence(deployment) {
   const findings = [];
 
   if (deployment.network !== "Stellar Testnet") {
     findings.push("deployment network must be Stellar Testnet");
   }
-  if (deployment.status !== PRE_AWARD_STATUS) {
-    findings.push(`pre-award deployment lock requires status ${PRE_AWARD_STATUS}`);
-  }
-  for (const field of ONCHAIN_FIELDS) {
-    if (deployment[field] !== null) {
-      findings.push(`pre-award deployment lock requires ${field} to remain null`);
+
+  if (deployment.status === PRE_AWARD_STATUS) {
+    for (const field of ONCHAIN_FIELDS) {
+      if (deployment[field] !== null) {
+        findings.push(`pre-award deployment lock requires ${field} to remain null`);
+      }
     }
+    if (!SHA256_PATTERN.test(deployment.wasm_sha256)) {
+      findings.push("pending evidence requires a lowercase 64-character WASM SHA-256");
+    }
+    return findings;
   }
-  if (!SHA256_PATTERN.test(deployment.wasm_sha256)) {
-    findings.push("pre-award deployment lock requires a lowercase 64-character WASM SHA-256");
+
+  if (deployment.status === "deployed") {
+    if (!CONTRACT_ID_PATTERN.test(deployment.contract_id)) {
+      findings.push("deployed evidence requires a valid contract_id");
+    }
+    for (const field of ["deployment_transaction", "issue_transaction"]) {
+      if (!TRANSACTION_HASH_PATTERN.test(deployment[field])) {
+        findings.push(`deployed evidence requires a lowercase 64-character ${field}`);
+      }
+    }
+    if (!SHA256_PATTERN.test(deployment.wasm_sha256)) {
+      findings.push("deployed evidence requires a lowercase 64-character WASM SHA-256");
+    }
+    if (!isRfc3339Timestamp(deployment.deployed_at)) {
+      findings.push("deployed evidence requires an RFC 3339 deployed_at timestamp");
+    }
+    return findings;
   }
+
+  findings.push(`deployment status must be ${PRE_AWARD_STATUS} or deployed`);
 
   return findings;
 }
 
 export function renderDeploymentEvidence(deployment) {
   if (isPendingEvidence(deployment)) {
-    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Local baseline verified. Testnet deployment intentionally pending.</strong><p>No Testnet transaction has been submitted. Deployment is part of the proposed 30-day scope and will begin only after award approval.</p></div></div>${evidenceRow("Local WASM SHA-256", deployment.wasm_sha256)}`;
+    return `<div class="deployment-pending"><span class="status-dot" aria-hidden="true"></span><div><strong>Local baseline verified. Testnet deployment pending.</strong><p>No Testnet transaction is represented in this evidence record yet.</p></div></div>${evidenceRow("Local WASM SHA-256", deployment.wasm_sha256)}`;
   }
 
   if (!isCompleteDeploymentEvidence(deployment)) {

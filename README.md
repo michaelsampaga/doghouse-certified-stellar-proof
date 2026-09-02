@@ -2,44 +2,74 @@
 
 [![Verify public proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml)
 
-Doghouse Certified is an evidence-led certification platform for venues that want to welcome dogs clearly, safely, and professionally.
+**Doghouse Certified is the platform. Stellar is the trust rail.**
 
-This repository contains a minimal, public Soroban baseline for publishing a privacy-preserving Doghouse Certified credential record on Stellar Testnet.
+This public repository isolates one privacy-preserving Stellar feasibility proof from the private Doghouse Certified product. The baseline binds one authorized Testnet issuer at deployment, records one opaque synthetic credential commitment, and makes that minimal record independently readable.
 
-This repository is a **pre-award technical baseline**, not the proposed 30-day InstaAward delivery and not a production certification system. It demonstrates that one authenticated issuer can record one opaque synthetic credential commitment and that the stored record can be read publicly.
+It is not a production certification system. It contains no Doghouse Certified standards, assessment evidence, customer data, reviewer rationale, scoring logic, or private-platform code.
 
-## Current status
+## Problem
 
-- Contract implementation: complete locally
-- Contract tests: 9 passing locally
-- Contract surface: `initialize`, `issue`, `get_status`
-- Data: synthetic only
-- Network: Stellar Testnet only
-- Testnet deployment: intentionally pending award approval
-- Public GitHub repository: [michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof)
-- Public CI: contract, site, boundary, deployment-lock, and checksum checks
-- Evidence site: local only; not yet published
+Dog-friendly claims are easy to publish but difficult to verify consistently. Doghouse Certified addresses the private assessment and certification process; however, a third party should be able to confirm the provenance and recorded validity window of a credential without receiving the evidence behind the certification decision.
 
-No contract ID, transaction hash, live verifier URL, or production-readiness claim is made. Public CI verifies only the reproducible pre-award baseline described here.
+## Solution
 
-## Visual baseline
+Doghouse Certified keeps standards, evidence, identities, and certification decisions private. A narrow Soroban contract stores only an authorized issuer address, an opaque 32-byte synthetic commitment, and issue/expiry timestamps on Stellar Testnet. This creates an inspectable trust rail without placing the proprietary certification engine or sensitive evidence on-chain.
 
-These screenshots are **local pre-award artifacts** captured from the repository's current static evidence page. They document the presentation and reproducible local baseline only. They **do not demonstrate Testnet deployment**, a live verifier, funded lifecycle functions, production readiness, or certification authority.
+This is a **pre-award feasibility baseline**. Issuer-binding hardening is already complete. The synthetic smoke deployment and static evidence-site publication, once recorded here, are pre-award feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
 
-![Doghouse Certified Stellar pre-award technical baseline on desktop](docs/screenshots/pre-award-overview-desktop.png)
+## Features
+
+- Atomic deployment binds the intended issuer before any public contract call.
+- Authenticated issuance rejects the wrong issuer, duplicate commitments, and non-future expiry values.
+- Public read access returns the stored synthetic record or no record for an unknown commitment.
+- A strict deployment manifest exposes explorer links only when every required identifier is complete and valid.
+- Reproducible builds use pinned Rust, Stellar CLI, Soroban SDK, Node.js, npm, and lockfiles.
+- Tests and documentation enforce the boundary between this public proof and the private Doghouse Certified platform.
+
+## How Stellar Is Used
+
+1. Doghouse Certified privately evaluates evidence and makes the certification decision outside this repository.
+2. When the smoke contract is deployed to Stellar Testnet, the intended issuer is bound atomically in the deployment transaction.
+3. That issuer authenticates one synthetic `issue` call containing an opaque `BytesN<32>` commitment and a future expiry timestamp.
+4. Soroban enforces issuer authorization and stores the minimal record.
+5. Anyone can call `get_status` or inspect the public evidence links without accessing private Doghouse Certified evidence.
+
+Stellar proves that the configured issuer recorded the displayed commitment and timestamps. It does **not** prove the underlying venue quality, certification judgment, identity, or legal validity.
+
+## Reviewer Evidence
+
+| Evidence | Reviewer path |
+| --- | --- |
+| Public repository | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
+| Public CI | [Verify public proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml) |
+| Evidence site | Publication pending; no live URL is claimed yet |
+| Testnet Contract ID | Pending; no Contract ID is claimed yet |
+| Deployment transaction | Pending; no transaction is claimed yet |
+| Synthetic issue transaction | Pending; no transaction is claimed yet |
+| Reproducible WASM SHA-256 | `835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae` |
+| Acceptance map | [`evidence/acceptance-manifest.md`](evidence/acceptance-manifest.md) |
+
+Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and fourteen Node evidence/boundary tests.
+
+## Product Screenshots
+
+These repository screenshots document the reviewer-facing evidence page. Until the deployment record and site URL above are populated, they are local baseline captures and do not prove Testnet deployment, a live verifier, funded lifecycle functions, production readiness, or certification authority.
+
+![Doghouse Certified Stellar technical baseline on desktop](docs/screenshots/pre-award-overview-desktop.png)
 
 <table>
   <tr>
     <th width="34%">Mobile overview</th>
-    <th width="66%">Local reviewer evidence</th>
+    <th width="66%">Reviewer evidence</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/pre-award-overview-mobile.png" alt="Doghouse Certified Stellar pre-award technical baseline on mobile"></td>
-    <td><img src="docs/screenshots/pre-award-evidence-desktop.png" alt="Local baseline evidence with Testnet deployment explicitly pending"></td>
+    <td><img src="docs/screenshots/pre-award-overview-mobile.png" alt="Doghouse Certified Stellar technical baseline on mobile"></td>
+    <td><img src="docs/screenshots/pre-award-evidence-desktop.png" alt="Doghouse Certified Stellar baseline evidence"></td>
   </tr>
 </table>
 
-## What the proof stores
+## Public Data Model
 
 | Field | Public representation |
 | --- | --- |
@@ -48,15 +78,15 @@ These screenshots are **local pre-award artifacts** captured from the repository
 | Issued at | Ledger timestamp at issuance |
 | Expires at | Caller-supplied future timestamp |
 
-The repository contains no real assessment, identity, certificate, standards logic, reviewer rationale, or private application data.
+The commitment is synthetic. Canonical private-record serialization and matching Rust/TypeScript vectors belong to the proposed funded work.
 
-## Contract behavior
+## Contract Behavior
 
-- `initialize(issuer)` authenticates and stores one issuer. It can run only once. This separate-initialization shape is an undeployed code baseline, not a public deployment procedure; any approved deployment must bind the intended issuer atomically as described in [SECURITY.md](SECURITY.md).
-- `issue(issuer, credential_commitment, expires_at)` authenticates the issuer, rejects an issuer mismatch, invalid expiry, or duplicate commitment, then stores the minimal record.
-- `get_status(credential_commitment)` returns the stored record or `None`. It does not dynamically evaluate expiry.
+- `__constructor(issuer)` requires authorization and atomically binds the single issuer during deployment.
+- `issue(issuer, credential_commitment, expires_at)` requires issuer authorization, enforces exact issuer equality, rejects invalid expiry or a duplicate commitment, and stores the minimal record.
+- `get_status(credential_commitment)` returns the stored record or `None`. This feasibility baseline stores expiry but does not dynamically evaluate it.
 
-## Reproduce locally
+## Reproduce Locally
 
 Required versions are pinned or documented:
 
@@ -65,8 +95,6 @@ Required versions are pinned or documented:
 - `soroban-sdk` `27.0.4`
 - Node.js `24.14.0`
 - npm `11.9.0`
-
-Run:
 
 ```sh
 cargo fmt --all --check
@@ -79,27 +107,28 @@ npm run site:build
 npm run site:check
 ```
 
-The static page is generated in `dist/`. It is a deployment-evidence page, not a credential verifier.
+The static page is generated in `dist/`. It reads a committed evidence manifest; it is not a walletless credential verifier and does not query the contract.
 
-## Public/private boundary
+## Public/Private Boundary
 
-The MIT-licensed public proof is intentionally isolated. The Doghouse Certified application, certification standards, assessment workflows, evidence, reviewer decisions, integrations, and operational data remain private and are not dependencies of this repository.
+The MIT-licensed proof is intentionally isolated. The Doghouse Certified application, standards, assessment workflows, evidence, reviewer decisions, integrations, and operational data remain private and are not dependencies of this repository.
 
-## Excluded from this baseline
+## Proposed Funded Work
 
-The following are proposed funded work or later production work—not hidden functionality in this repository:
+The following remain in the proposed 30-day InstaAward scope or later production work; they are not hidden functionality in this baseline:
 
-- canonical Rust/TypeScript commitment generation;
-- suspend, withdraw, renew, restore, or issuer-rotation lifecycle actions;
-- dynamic expiry evaluation;
-- walletless credential verification and fail-closed RPC behavior;
-- SDK or private-platform integration;
-- multi-issuer governance and storage recovery;
-- Mainnet deployment; and
-- production security or certification readiness.
+- versioned canonical commitment serialization and matching Rust/TypeScript vectors;
+- suspend and withdraw lifecycle transitions, status precedence, and dynamic read-time expiry;
+- the walletless verifier and fail-closed RPC behavior;
+- completed-lifecycle Testnet deployment and positive/negative transaction evidence;
+- final reproducibility package, acceptance evidence, and tagged release;
+- SDK or private-platform integration, which remains outside the InstaAward scope;
+- Mainnet deployment and production security readiness, which remain future work.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), and [evidence/acceptance-manifest.md](evidence/acceptance-manifest.md) for the exact boundary and reviewer evidence map.
+See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md), and the [acceptance manifest](evidence/acceptance-manifest.md) for the exact boundary.
 
-## Author
+## Team
 
-Created by Michael Sampaga. Technical contact: `michael@doghouse.ph`.
+**Michael Sampaga — Founder, product owner, and accountable technical builder.** Michael defines the trust model, governs implementation and QA, executes deployment, and owns acceptance of the public technical evidence.
+
+Technical contact: `michael@doghouse.ph`

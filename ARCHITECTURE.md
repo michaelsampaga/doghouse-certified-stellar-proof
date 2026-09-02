@@ -10,9 +10,9 @@ It does not implement the Doghouse Certified platform.
 
 ```text
 synthetic BytesN<32> commitment
-  -> locally authenticated synthetic issuer
-  -> undeployed Soroban issue/get baseline
-  -> local evidence page
+  -> intended Testnet issuer bound atomically at deployment
+  -> authenticated Soroban issue and public get_status
+  -> static deployment-evidence page
 ```
 
 ## Components
@@ -25,13 +25,13 @@ synthetic BytesN<32> commitment
 - issuance ledger timestamp; and
 - future expiry timestamp.
 
-The contract exposes exactly three methods: `initialize`, `issue`, and `get_status`.
+The contract exposes a deployment constructor, `__constructor(issuer)`, and exactly two public methods: `issue` and `get_status`.
 
-The current `initialize` method proves only that the supplied address authorized its own configuration. Because it is separate from deployment, it is not the trust root for a public deployment. Before an approved Testnet deployment, the intended issuer must be bound atomically during deployment. That deploy-safe change belongs to the proposed technical scope and is not represented as completed here.
+The constructor requires authorization from the supplied issuer and stores that address inside the deployment transaction. There is no separately callable initializer, so another account cannot race the deployer to select itself as issuer. Native registration tests verify the atomic state binding; the real Testnet smoke transaction is the end-to-end deployment evidence.
 
 ### Deployment record
 
-`deployments/testnet.json` is the single source for public deployment identifiers. Null fields mean no corresponding external action has occurred. While the repository is in its pre-award state, automated checks require the exact pending status and null contract, transaction, and deployment-time fields. The repository never synthesizes or guesses identifiers.
+`deployments/testnet.json` is the single source for public deployment identifiers. Automated checks accept only one of two complete states: the exact pending record with null on-chain identifiers, or a deployed Testnet record with a valid Contract ID, deployment transaction, synthetic issue transaction, timestamp, and WASM checksum. Partial states fail closed. The repository never synthesizes or guesses identifiers.
 
 ### Evidence page
 
@@ -59,8 +59,7 @@ The commitment is synthetic in this baseline. Canonical serialization, cross-lan
 
 | Error | Meaning |
 | --- | --- |
-| `AlreadyInitialized` | An issuer is already configured |
-| `NotInitialized` | Issuance was attempted before initialization |
+| `NotInitialized` | The configured issuer record is unavailable, so issuance fails closed |
 | `IssuerMismatch` | The authenticated caller is not the configured issuer |
 | `DuplicateCredential` | The commitment already has a record |
 | `InvalidExpiry` | Expiry is not later than the ledger timestamp |

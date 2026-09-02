@@ -1,38 +1,30 @@
 extern crate std;
 
-use crate::{ContractError, CredentialProof, CredentialProofClient, CredentialRecord};
+use crate::{
+    ContractError, CredentialProof, CredentialProofArgs, CredentialProofClient, CredentialRecord,
+};
 use soroban_sdk::{
     testutils::{Address as _, Ledger as _},
     Address, BytesN, Env,
 };
 
-fn registered_contract(env: &Env) -> CredentialProofClient<'_> {
-    let contract_id = env.register(CredentialProof, ());
+fn registered_contract<'a>(env: &'a Env, issuer: &Address) -> CredentialProofClient<'a> {
+    let contract_id = env.register(CredentialProof, CredentialProofArgs::__constructor(issuer));
     CredentialProofClient::new(env, &contract_id)
 }
 
 #[test]
-fn authenticated_initialization_succeeds_once() {
+fn constructor_binds_the_issuer_before_the_first_public_call() {
     let env = Env::default();
     env.mock_all_auths();
-    let client = registered_contract(&env);
+    env.ledger().set_timestamp(1_800_000_000);
     let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
+    let commitment = BytesN::from_array(&env, &[6_u8; 32]);
 
-    client.initialize(&issuer);
-
-    assert_eq!(
-        client.try_initialize(&issuer),
-        Err(Ok(ContractError::AlreadyInitialized))
-    );
-}
-
-#[test]
-fn initialization_requires_issuer_authentication() {
-    let env = Env::default();
-    let client = registered_contract(&env);
-    let issuer = Address::generate(&env);
-
-    assert!(client.try_initialize(&issuer).is_err());
+    assert!(client
+        .try_issue(&issuer, &commitment, &1_800_086_400)
+        .is_ok());
 }
 
 #[test]
@@ -40,12 +32,11 @@ fn authorized_issuer_can_issue_and_read_a_synthetic_commitment() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
     let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
     let commitment = BytesN::from_array(&env, &[7_u8; 32]);
     let expires_at = 1_800_086_400;
 
-    client.initialize(&issuer);
     let record = client.issue(&issuer, &commitment, &expires_at);
 
     let expected = CredentialRecord {
@@ -58,31 +49,14 @@ fn authorized_issuer_can_issue_and_read_a_synthetic_commitment() {
 }
 
 #[test]
-fn issue_before_initialization_returns_not_initialized() {
-    let env = Env::default();
-    env.mock_all_auths();
-    env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
-    let issuer = Address::generate(&env);
-    let commitment = BytesN::from_array(&env, &[8_u8; 32]);
-
-    assert_eq!(
-        client.try_issue(&issuer, &commitment, &1_800_086_400),
-        Err(Ok(ContractError::NotInitialized))
-    );
-}
-
-#[test]
 fn non_issuer_address_returns_issuer_mismatch() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
     let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
     let non_issuer = Address::generate(&env);
     let commitment = BytesN::from_array(&env, &[9_u8; 32]);
-    client.initialize(&issuer);
-
     assert_eq!(
         client.try_issue(&non_issuer, &commitment, &1_800_086_400),
         Err(Ok(ContractError::IssuerMismatch))
@@ -94,10 +68,9 @@ fn issue_requires_issuer_authentication() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
     let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
     let commitment = BytesN::from_array(&env, &[10_u8; 32]);
-    client.initialize(&issuer);
     env.set_auths(&[]);
 
     assert!(client
@@ -110,11 +83,10 @@ fn duplicate_commitment_is_rejected() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
     let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
     let commitment = BytesN::from_array(&env, &[11_u8; 32]);
     let expires_at = 1_800_086_400;
-    client.initialize(&issuer);
     client.issue(&issuer, &commitment, &expires_at);
 
     assert_eq!(
@@ -128,9 +100,8 @@ fn past_or_present_expiry_is_rejected() {
     let env = Env::default();
     env.mock_all_auths();
     env.ledger().set_timestamp(1_800_000_000);
-    let client = registered_contract(&env);
     let issuer = Address::generate(&env);
-    client.initialize(&issuer);
+    let client = registered_contract(&env, &issuer);
 
     let present_commitment = BytesN::from_array(&env, &[12_u8; 32]);
     assert_eq!(
@@ -148,7 +119,8 @@ fn past_or_present_expiry_is_rejected() {
 #[test]
 fn unknown_commitment_returns_no_record() {
     let env = Env::default();
-    let client = registered_contract(&env);
+    let issuer = Address::generate(&env);
+    let client = registered_contract(&env, &issuer);
     let commitment = BytesN::from_array(&env, &[14_u8; 32]);
 
     assert_eq!(client.get_status(&commitment), None);
