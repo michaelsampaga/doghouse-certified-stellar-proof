@@ -1,6 +1,6 @@
 # Baseline acceptance manifest
 
-This manifest maps every current claim to inspectable evidence. Null Testnet identifiers mean no corresponding transaction is claimed; after deployment, all required evidence fields must be populated together.
+This manifest maps every current claim to inspectable evidence. The committed deployment record contains a complete Testnet evidence set; automated checks reject partial or malformed identifiers.
 
 | Requirement or claim | Evidence |
 | --- | --- |
@@ -21,10 +21,11 @@ This manifest maps every current claim to inspectable evidence. Null Testnet ide
 | Reproducible WASM checksum | `835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae`; reproduced locally and checked against `deployments/testnet.json` in public CI |
 | Public CI | `.github/workflows/ci.yml`; badge and run history linked from `README.md` |
 | Public repository URL | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
-| Testnet Contract ID | Pending; populated only from the real deployment result |
-| Deployment transaction | Pending; populated only from the real deployment result |
-| Synthetic issuance transaction | Pending; populated only from the real issue result |
-| Public evidence-page URL | Pending publication through the repository's Pages workflow |
+| Testnet Contract ID | [`CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U`](https://stellar.expert/explorer/testnet/contract/CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U); `deployments/testnet.json` |
+| Deployment transaction | [`0eedcce8e2f1acb32bdccdbc8e2f1e76ae9e333ebdd4095180e52ae3e1ab2742`](https://stellar.expert/explorer/testnet/tx/0eedcce8e2f1acb32bdccdbc8e2f1e76ae9e333ebdd4095180e52ae3e1ab2742); RPC status `SUCCESS`, ledger `4460658` |
+| Synthetic issuance transaction | [`65bf9bb335e0def3e3457545711496d6fb5d5d9acb8247836e63753138afbe84`](https://stellar.expert/explorer/testnet/tx/65bf9bb335e0def3e3457545711496d6fb5d5d9acb8247836e63753138afbe84); RPC status `SUCCESS`, ledger `4460682` |
+| Successful public read-back | `evidence/testnet-deployment.md`; `get_status` returned the same issuer and timestamps for the synthetic commitment |
+| Public evidence-page URL | [michaelsampaga.github.io/doghouse-certified-stellar-proof](https://michaelsampaga.github.io/doghouse-certified-stellar-proof/) |
 
 ## Acceptance boundary
 

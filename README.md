@@ -16,7 +16,7 @@ Dog-friendly claims are easy to publish but difficult to verify consistently. Do
 
 Doghouse Certified keeps standards, evidence, identities, and certification decisions private. A narrow Soroban contract stores only an authorized issuer address, an opaque 32-byte synthetic commitment, and issue/expiry timestamps on Stellar Testnet. This creates an inspectable trust rail without placing the proprietary certification engine or sensitive evidence on-chain.
 
-This is a **pre-award feasibility baseline**. Issuer-binding hardening is already complete. The synthetic smoke deployment and static evidence-site publication, once recorded here, are pre-award feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
+This is a **pre-award feasibility baseline**. Issuer-binding hardening, the synthetic smoke deployment, and the static evidence-site publication are complete pre-award feasibility work and **not part of the proposed funded 160 hours**. The site is deployment evidence, **not the funded walletless verifier**.
 
 ## Features
 
@@ -43,18 +43,20 @@ Stellar proves that the configured issuer recorded the displayed commitment and 
 | --- | --- |
 | Public repository | [github.com/michaelsampaga/doghouse-certified-stellar-proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof) |
 | Public CI | [Verify public proof](https://github.com/michaelsampaga/doghouse-certified-stellar-proof/actions/workflows/ci.yml) |
-| Evidence site | Publication pending; no live URL is claimed yet |
-| Testnet Contract ID | Pending; no Contract ID is claimed yet |
-| Deployment transaction | Pending; no transaction is claimed yet |
-| Synthetic issue transaction | Pending; no transaction is claimed yet |
+| Evidence site | [michaelsampaga.github.io/doghouse-certified-stellar-proof](https://michaelsampaga.github.io/doghouse-certified-stellar-proof/) |
+| Testnet Contract ID | [`CAZLWQNO…X4ROZJ5U`](https://stellar.expert/explorer/testnet/contract/CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U) |
+| Deployment transaction | [`0eedcce8…e1ab2742`](https://stellar.expert/explorer/testnet/tx/0eedcce8e2f1acb32bdccdbc8e2f1e76ae9e333ebdd4095180e52ae3e1ab2742) |
+| Synthetic issue transaction | [`65bf9bb3…38afbe84`](https://stellar.expert/explorer/testnet/tx/65bf9bb335e0def3e3457545711496d6fb5d5d9acb8247836e63753138afbe84) |
+| Authorized Testnet issuer | [`GDH3DW7C…24ULV4FLT`](https://stellar.expert/explorer/testnet/account/GDH3DW7CED22CWQSZCAHSUL7YTXDC5PEOIRQYPQIS6G3KZL24ULV4FLT) |
 | Reproducible WASM SHA-256 | `835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae` |
+| Exact smoke evidence | [`evidence/testnet-deployment.md`](evidence/testnet-deployment.md) |
 | Acceptance map | [`evidence/acceptance-manifest.md`](evidence/acceptance-manifest.md) |
 
 Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and fourteen Node evidence/boundary tests.
 
 ## Product Screenshots
 
-These repository screenshots document the reviewer-facing evidence page. Until the deployment record and site URL above are populated, they are local baseline captures and do not prove Testnet deployment, a live verifier, funded lifecycle functions, production readiness, or certification authority.
+These repository screenshots document the reviewer-facing evidence page. The linked contract and transaction records—not screenshots—are the authoritative on-chain proof. Neither the screenshots nor the evidence site prove a funded walletless verifier, completed lifecycle functions, production readiness, or certification authority.
 
 ![Doghouse Certified Stellar technical baseline on desktop](docs/screenshots/pre-award-overview-desktop.png)
 

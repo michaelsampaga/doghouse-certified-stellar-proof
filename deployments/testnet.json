@@ -1,9 +1,9 @@
 {
   "network": "Stellar Testnet",
-  "status": "local-baseline-awaiting-deployment-approval",
-  "contract_id": null,
-  "deployment_transaction": null,
-  "issue_transaction": null,
+  "status": "deployed",
+  "contract_id": "CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U",
+  "deployment_transaction": "0eedcce8e2f1acb32bdccdbc8e2f1e76ae9e333ebdd4095180e52ae3e1ab2742",
+  "issue_transaction": "65bf9bb335e0def3e3457545711496d6fb5d5d9acb8247836e63753138afbe84",
   "wasm_sha256": "835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae",
-  "deployed_at": null
+  "deployed_at": "2026-09-02T05:27:57Z"
 }
