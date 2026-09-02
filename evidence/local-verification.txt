@@ -1,10 +1,10 @@
 Doghouse Certified Stellar Pre-Award Proof
 Local verification record
 
-Verified at: 2026-09-02T08:00:57+08:00
+Verified at: 2026-09-02T13:03:32+08:00
 Repository: doghouse-certified-stellar-proof
 Branch: codex/preaward-proof
-Verified source commit: a6bbfe247369eabfd72ed1e1b54fbbd21a35075c
+Verified source commit: 2f9d88d87a0aeda570f1e13b2549a641fa1c8d5f
 
 Toolchain
 - rustc 1.92.0 (ded5c06cf 2025-12-08)
@@ -16,32 +16,39 @@ Toolchain
 Verification results
 - cargo fmt --all --check: PASS
 - cargo clippy --workspace --all-targets -- -D warnings: PASS
-- cargo test --workspace: PASS (9 contract tests; 0 failed)
+- cargo test --workspace --locked: PASS (7 contract tests; 0 failed)
 - stellar contract build: PASS
-- optimized WASM size: 2,719 bytes (3,107 bytes before optimization)
-- exported contract functions: get_status, initialize, issue
-- shasum -a 256: PASS and matches Stellar CLI build hash
-- npm test: PASS (12 evidence-page and repository-boundary tests; 0 failed)
+- optimized WASM size: 2,644 bytes (3,015 bytes before optimization)
+- exported contract functions: __constructor, get_status, issue
+- issuer setup: deployment constructor; no separately callable initializer
+- shasum -a 256: PASS and matches deployments/testnet.json
+- npm test: PASS (14 evidence-page and repository-boundary tests; 0 failed)
 - npm run site:build: PASS
 - npm run site:check: PASS
-- pre-award deployment lock: PASS (status fixed; on-chain identifiers remain null)
-- incomplete or malformed deployment evidence: PASS (fails closed without explorer links)
-- committed WASM checksum enforcement: PASS (manifest value matches rebuilt artifact)
-- GitHub Actions YAML syntax: PASS (public run pending publication of this verified source)
+- pending evidence record: PASS (all on-chain identifiers null)
+- complete deployment-evidence fixture: PASS
+- partial or malformed deployment evidence: PASS (fails closed without explorer links)
+- committed WASM checksum enforcement: PASS
+- GitHub Actions workflow YAML: PASS for CI and Pages workflows
 - Stellar secret-key pattern scan: PASS (no match)
-- excluded lifecycle-function scan in executable/site files: PASS (no match)
-- reviewer screenshots: PASS at 1440x960 and 390x844; evidence section inspected at 1440px width
+- stale initializer/checksum language scan: PASS
+- reviewer screenshot integrity: PASS (three real PNG files over 25 KB)
+- visual QA: PASS at explicit 1440x960 and 390x844 browser viewports
+- captured rendered page areas: desktop 1425x950; mobile 375x812
 
 Optimized WASM
 Path: target/wasm32v1-none/release/doghouse_credential_proof.wasm
-SHA-256: bc83afb05f6c8596fef24374568d2282cc55747c1c0e536cf07cc675140bff4c
+SHA-256: 835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae
 
-External state
-- Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof (verified update pending separate publication approval)
-- Testnet identity: not generated
+External state at verification time
+- Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof
+- Public origin/main commit: 4add8cd1d7bacd7abad453b44fbcb88745198a8d
+- Verified source commit above: local and awaiting push
+- Dedicated Testnet identity: not generated
 - Testnet contract: not deployed
 - Testnet transactions: none submitted
-- Evidence page: local only, not published
+- Evidence page: verified locally; Pages workflow prepared but not published
 
-This record verifies the local pre-award baseline only. It does not claim production certification readiness or completion of the proposed funded scope.
+This record verifies only the pre-award feasibility baseline with synthetic data. It does not claim completion of the proposed lifecycle, walletless verifier, private-platform integration, production certification readiness, or Mainnet work. The baseline smoke deployment and static evidence-site publication, when completed, are pre-award work excluded from the proposed funded 160 hours.
+
 This evidence record is committed immediately after the verified source commit above; it contains no executable or presentation change.
