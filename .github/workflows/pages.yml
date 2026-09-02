@@ -27,10 +27,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24.14.0
-          cache: npm
-
-      - name: Install locked dependencies
-        run: npm ci
 
       - name: Test and build evidence site
         run: |
