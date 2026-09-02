@@ -1,10 +1,10 @@
 Doghouse Certified Stellar Pre-Award Proof
 Local verification record
 
-Verified at: 2026-09-02T14:10:45+08:00
+Verified at: 2026-09-03T07:11:40+08:00
 Repository: doghouse-certified-stellar-proof
 Public target branch: main
-Verified source commit before this evidence record: 4639bd30f929f7b5385048a1a6d584e5e0bd0376
+Verified source commit before this evidence record: 0f4661c8b4cd983d22da6753e5a93ff3a1dc82f7
 
 Toolchain
 - rustc 1.92.0 (ded5c06cf 2025-12-08)
@@ -22,7 +22,7 @@ Verification results
 - exported contract functions: __constructor, get_status, issue
 - issuer setup: deployment constructor; no separately callable initializer
 - shasum -a 256: PASS and matches deployments/testnet.json
-- npm test: PASS (14 evidence-page and repository-boundary tests; 0 failed)
+- npm test: PASS (19 evidence-page and repository-boundary tests; 0 failed)
 - npm run site:build: PASS
 - npm run site:check: PASS
 - complete deployed evidence record: PASS
@@ -32,9 +32,13 @@ Verification results
 - GitHub Actions workflow YAML: PASS for CI and Pages workflows
 - Stellar secret-key pattern scan: PASS (no match)
 - stale initializer/checksum language scan: PASS
-- reviewer screenshot integrity: PASS (three real PNG files over 25 KB)
-- visual QA: PASS at explicit 1440x960 and 390x844 browser viewports
-- captured rendered page areas: desktop 1425x950; mobile 375x812
+- reviewer screenshot integrity: PASS (three real high-quality PNG files over 25 KB)
+- public-site asset integrity: PASS (all referenced local PNG/WebP assets exist and match their declared formats)
+- public/private visual boundary: PASS (synthetic workflow illustration; no private readiness-review capture)
+- content attribution metadata: PASS (author, creator, and copyright identify Michael Sampaga)
+- visual QA: PASS at explicit 1440x960, 390x844, 375x667, and 320x568 browser viewports
+- horizontal overflow: PASS at every verified viewport
+- captured rendered page areas: desktop 1440x960; mobile 780x1688 at 2x device scale; evidence 1440x960
 
 Optimized WASM
 Path: target/wasm32v1-none/release/doghouse_credential_proof.wasm
@@ -42,7 +46,7 @@ SHA-256: 835e06c6d6d403a75af1eaca6332261f92c778394b235c2da404120b7ed95cae
 
 External state at verification time
 - Public GitHub repository: https://github.com/michaelsampaga/doghouse-certified-stellar-proof
-- Verified source commit published to main: 4639bd30f929f7b5385048a1a6d584e5e0bd0376
+- Product-first source commit prepared for publication: 0f4661c8b4cd983d22da6753e5a93ff3a1dc82f7
 - Dedicated Testnet issuer: GDH3DW7CED22CWQSZCAHSUL7YTXDC5PEOIRQYPQIS6G3KZL24ULV4FLT
 - Testnet contract: CAZLWQNOOZVOYC5WDJEMDI46XMMU7N43T35MQAG5I3WVMHSKX4ROZJ5U
 - Contract deployment: SUCCESS, ledger 4460658, transaction 0eedcce8e2f1acb32bdccdbc8e2f1e76ae9e333ebdd4095180e52ae3e1ab2742
