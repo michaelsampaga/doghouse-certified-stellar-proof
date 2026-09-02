@@ -57,7 +57,7 @@ Stellar proves that the configured issuer recorded the displayed commitment and 
 | Exact smoke evidence | [`evidence/testnet-deployment.md`](evidence/testnet-deployment.md) |
 | Acceptance map | [`evidence/acceptance-manifest.md`](evidence/acceptance-manifest.md) |
 
-Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and nineteen Node evidence/boundary tests.
+Current verified contract surface: deployment constructor `__constructor(issuer)`, public `issue`, and public `get_status`. The repository currently has seven passing Rust contract tests and twenty Node evidence/boundary tests.
 
 ## Product Screenshots
 
