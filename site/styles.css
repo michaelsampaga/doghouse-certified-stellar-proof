@@ -482,6 +482,12 @@ h3 { letter-spacing: -0.025em; }
   gap: clamp(65px, 7vw, 105px);
   background: var(--paper-light);
 }
+.evidence > *,
+.deployment-pending > *,
+.evidence-list,
+.evidence-row,
+.evidence-row > * { min-width: 0; }
+.evidence .section-heading h2 { overflow-wrap: anywhere; }
 .evidence .section-heading > .section-intro { margin: 27px 0 0; }
 .baseline-methods { margin-top: 36px; border-top: 1px solid var(--line); }
 .baseline-methods span {
@@ -505,7 +511,15 @@ h3 { letter-spacing: -0.025em; }
 .evidence-row dt { color: var(--muted); font-size: 11px; }
 .evidence-row dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .evidence-row code, .evidence-row a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
-.evidence-row a { display: inline-flex; gap: 8px; color: var(--gold-deep); text-underline-offset: 4px; }
+.evidence-row a {
+  display: inline;
+  max-width: 100%;
+  color: var(--gold-deep);
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+  word-break: break-word;
+}
+.evidence-row a span { margin-left: 8px; white-space: nowrap; }
 
 .reproduce-section {
   position: relative;

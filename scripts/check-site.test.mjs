@@ -261,3 +261,11 @@ test("attributes the public submission content to Michael Sampaga", () => {
     assert.match(html, new RegExp(`<meta name="${name}" content="Michael Sampaga"`));
   }
 });
+
+test("keeps long deployment evidence inside narrow mobile columns", () => {
+  const css = readFileSync(join(repositoryRoot, "site", "styles.css"), "utf8");
+
+  assert.match(css, /\.evidence > \*[^}]*min-width:\s*0/s);
+  assert.match(css, /\.evidence \.section-heading h2[^}]*overflow-wrap:\s*anywhere/s);
+  assert.match(css, /\.evidence-row a[^}]*display:\s*inline[^}]*overflow-wrap:\s*anywhere/s);
+});
